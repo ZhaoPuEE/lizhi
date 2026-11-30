@@ -39,6 +39,7 @@ class Player(Gtk.Application):
             return
         self.window = Gtk.ApplicationWindow(application=self, title="LiZhi")
         self.window.set_default_size(1200, 780)
+        self.window.connect("delete-event", self.close_window)
         self.window.set_icon_name(APP_ID)
         storage = WebKit2.WebsiteDataManager(
             base_data_directory=str(Path(GLib.get_user_data_dir()) / "lizhi" / "webkit"),
@@ -77,6 +78,21 @@ class Player(Gtk.Application):
         self.media = MediaPlayer(self)
         self.view.load_uri("tauri://localhost/index.html?from=pake")
         self.window.show_all()
+
+    def close_window(self, window, _event):
+        # Only keep playing in the background if the shell has a tray host.
+        bus = self.get_dbus_connection()
+        try:
+            owner = bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus",
+                                  "org.freedesktop.DBus", "NameHasOwner",
+                                  GLib.Variant("(s)", ("org.kde.StatusNotifierWatcher",)),
+                                  None, Gio.DBusCallFlags.NONE, 500, None)
+            if owner.unpack()[0]:
+                window.hide()
+                return True
+        except GLib.Error:
+            pass
+        return False
 
     def navigation(self, view, decision, kind):
         if kind not in (WebKit2.PolicyDecisionType.NAVIGATION_ACTION, WebKit2.PolicyDecisionType.NEW_WINDOW_ACTION):

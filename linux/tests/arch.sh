@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 source linux/PKGBUILD
-pacman -Syu --noconfirm --needed "${depends[@]}" sway waybar playerctl dbus noto-fonts-cjk mesa wtype weston
+pacman -Syu --noconfirm --needed "${depends[@]}" sway waybar playerctl dbus noto-fonts-cjk mesa wtype quickshell pulseaudio
 useradd -m runner
 chown runner linux
 runuser -u runner -- bash -c 'cd linux && makepkg -f --noconfirm'
