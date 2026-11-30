@@ -6,6 +6,37 @@
 
 打开 DMG，将 LiZhi 拖入「应用程序」。此包适用于 M 系列 Mac，采用本机临时签名，未经 Apple 公证。
 
+## Omarchy / Arch Linux
+
+[下载 pacman 安装包与校验文件](https://github.com/ZhaoPuEE/lizhi/releases/tag/omarchy-1.3.2-1)。在下载目录中执行：
+
+```bash
+sha256sum -c SHA256SUMS-linux.txt
+sudo pacman -U ./lizhi-player-1.3.2-1-any.pkg.tar.zst
+lizhi
+```
+
+也可从应用启动器打开 **LiZhi**。升级时对新版安装包再次执行 `pacman -U`。收藏、歌单和歌词缓存使用当前 Linux 用户的 WebKit 配置，默认在 `~/.local/share/lizhi/` 和 `~/.cache/lizhi/` 下。
+
+Linux 包与 macOS 版使用同一套搜索、个人音乐库、每日推荐、播放详情、歌词匹配与进度条代码。Linux 快捷键是 **Ctrl+K**。安装包包含曲库索引，启动后可直接搜索；播放音频和首次获取歌词需要联网。
+
+**顶栏与媒体键。** LiZhi 注册标准 StatusNotifierItem 单色音符和托盘菜单。新版 Omarchy 在顶部托盘抽屉里显示，使用 Waybar 的版本需要启用 `tray` 模块。菜单可查看当前曲目、播放/暂停、切歌、打开主窗口或退出。有托盘服务时，关闭窗口会继续后台播放。系统媒体组件可通过 MPRIS 读取封面、曲名、专辑和进度，也可控制播放，例如 `playerctl -p lizhi play-pause`。[Omarchy 顶栏说明](https://github.com/omacom/omarchy/blob/quattro/manual/05-the-top-bar.md)
+
+**云端实测。** 在 x86_64 Arch Linux 中用 pacman 安装产物，再在 Sway/Wayland、WebKitGTK、Waybar 与 Quickshell 托盘组件上运行。通过了鼠标点击和 Ctrl+K 打开搜索、输入法确认保护、搜索「秋天」得到三个录音、在线播放《你好，郑州》版、拖动后歌词同步、系统媒体控制、收藏、自建歌单及每日推荐换批测试。Quickshell 按 `lizhi-symbolic` 解析图标并可触发托盘菜单。下图是该会话的实际截屏。实体机显卡、扬声器及自定义主题还需在对应设备上验证。[查看测试记录](https://github.com/ZhaoPuEE/lizhi/actions/runs/46413769302)
+
+| Ctrl+K 搜索「秋天」 | 《秋天的老狼》播放到 1:00 |
+| --- | --- |
+| ![Linux 搜索结果](docs/screenshots/wayland-search.png) | ![Linux 播放详情与同步歌词](docs/screenshots/wayland-now-playing.png) |
+
+从本仓库源码重新打包（Arch，需安装 `base-devel`、Node.js、npm 和 Python）：
+
+```bash
+npm install --legacy-peer-deps
+npm run build
+python3 linux/bundle-catalog.py
+(cd linux && makepkg -si)
+```
+
 ## 相对上游新增的功能
 
 - **搜索音乐**。点击左侧搜索框或按 ⌘K，输入「秋天」就能找到《秋天的老狼》的不同录音，按专辑选择后直接播放。
@@ -40,7 +71,7 @@
 ## 从源码运行
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run start
 ```
 
