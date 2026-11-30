@@ -40,7 +40,11 @@ class Player(Gtk.Application):
         self.window = Gtk.ApplicationWindow(application=self, title="LiZhi")
         self.window.set_default_size(1200, 780)
         self.window.set_icon_name(APP_ID)
-        context = WebKit2.WebContext.get_default()
+        storage = WebKit2.WebsiteDataManager(
+            base_data_directory=str(Path(GLib.get_user_data_dir()) / "lizhi" / "webkit"),
+            base_cache_directory=str(Path(GLib.get_user_cache_dir()) / "lizhi" / "webkit"),
+        )
+        context = WebKit2.WebContext.new_with_website_data_manager(storage)
         context.register_uri_scheme("tauri", asset)
         security = context.get_security_manager()
         security.register_uri_scheme_as_secure("tauri")
