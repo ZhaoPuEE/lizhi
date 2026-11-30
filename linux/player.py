@@ -56,6 +56,8 @@ class Player(Gtk.Application):
         security.register_uri_scheme_as_secure("tauri")
         security.register_uri_scheme_as_cors_enabled("tauri")
         self.view = WebKit2.WebView.new_with_context(context)
+        # Native tray/media-key commands are legitimate playback gestures too.
+        self.view.get_settings().set_media_playback_requires_user_gesture(False)
         # An unaccelerated Wayland compositor may have no DRM render node.
         if not any(Path("/dev/dri").glob("renderD*")):
             self.view.get_settings().set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.NEVER)

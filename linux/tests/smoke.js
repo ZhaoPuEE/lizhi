@@ -10,7 +10,17 @@ async function until(fn, label) {
     await wait(40);
   }
   throw Error(
-    label + ' ' + location.href + ' ' + document.body.innerText.slice(0, 300),
+    label +
+      ' ' +
+      location.href +
+      ' ' +
+      JSON.stringify({
+        audio: $('audio')?.currentSrc,
+        paused: $('audio')?.paused,
+        ready: $('audio')?.readyState,
+        error: $('audio')?.error?.message,
+        page: location.hash,
+      }),
   );
 }
 const setInput = (el, v) => {
@@ -26,13 +36,13 @@ const openSearch = await until(
 );
 if (!openSearch.innerText.includes('Ctrl+K')) throw Error('platform key');
 await wait(900);
-const buttonRect = openSearch.getBoundingClientRect();
-window.webkit.messageHandlers.nativeTest.postMessage(
-  'click:' +
-    (buttonRect.x + buttonRect.width / 2) +
-    ':' +
-    (buttonRect.y + buttonRect.height / 2),
-);
+function clickElement(el) {
+  const rect = el.getBoundingClientRect();
+  window.webkit.messageHandlers.nativeTest.postMessage(
+    'click:' + (rect.x + rect.width / 2) + ':' + (rect.y + rect.height / 2),
+  );
+}
+clickElement(openSearch);
 const field = () => document.querySelector('[role=dialog] input');
 await until(field, 'mouse opens');
 function visible() {
@@ -67,9 +77,7 @@ field().dispatchEvent(
 );
 await wait(100);
 if (!visible()) throw Error('IME committed a recording prematurely');
-results()
-  .find((x) => x.textContent.includes('你好，郑州'))
-  .click();
+clickElement(results().find((x) => x.textContent.includes('你好，郑州')));
 await until(
   () => $('.np-open')?.textContent.includes('秋天的老狼'),
   'selected recording',
