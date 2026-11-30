@@ -14,7 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --legacy-peer-deps --no-audit --no-fund && npm run build && python3 linux/bundle-catalog.py
+      - uses: actions/cache@v4
+        id: web
+        with:
+          path: dist
+          key: omarchy-web-v1-${{ hashFiles('src/**', 'public/**', 'package.json', '.umirc.ts', 'tailwind*', 'linux/bundle-catalog.py') }}
+      - if: steps.web.outputs.cache-hit != 'true'
+        run: npm install --legacy-peer-deps --no-audit --no-fund && npm run build && python3 linux/bundle-catalog.py
       - name: Build and exercise the installed Arch package on Wayland
         run: |
           docker run --rm --shm-size=1g --security-opt seccomp=unconfined -v "$PWD:/work" -w /work archlinux:base-devel bash linux/tests/arch.sh

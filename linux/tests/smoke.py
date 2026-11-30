@@ -5,7 +5,7 @@ import runpy
 import subprocess
 import sys
 
-mod = runpy.run_path("/usr/bin/lizhi")
+mod = runpy.run_path("/usr/bin/lizhi", run_name="lizhi_test_app")
 Player, Gtk, GLib, WebKit2 = (mod[k] for k in ("Player","Gtk","GLib","WebKit2"))
 script = Path("linux/tests/smoke.js").read_text()
 app = Player()
