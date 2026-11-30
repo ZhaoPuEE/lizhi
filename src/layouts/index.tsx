@@ -9,7 +9,6 @@ import type { SongList } from '@/types';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { useEffect, useRef, useState } from 'react';
-import { useHandleOpenCommandPalette } from 'react-cmdk/src/index';
 import ReactJkMusicPlayer, {
   type ReactJkMusicPlayerAudioListProps,
   type ReactJkMusicPlayerInstance,
@@ -85,7 +84,27 @@ export default function Layout() {
   }, [audio]);
   const outlet = useOutlet();
 
-  useHandleOpenCommandPalette(setOpen);
+  useEffect(() => {
+    // react-cmdk also binds Ctrl+K to the previous row inside the open dialog.
+    const toggleSearch = (event: KeyboardEvent) => {
+      const modifier = navigator.platform.toLowerCase().includes('mac')
+        ? event.metaKey
+        : event.ctrlKey;
+      if (
+        !modifier ||
+        event.altKey ||
+        event.shiftKey ||
+        event.isComposing ||
+        event.key.toLowerCase() !== 'k'
+      )
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) setOpen((value) => !value);
+    };
+    window.addEventListener('keydown', toggleSearch, true);
+    return () => window.removeEventListener('keydown', toggleSearch, true);
+  }, []);
 
   function play(tracks: SongList, index: number) {
     const song = tracks[index];

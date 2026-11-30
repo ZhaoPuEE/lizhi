@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-printf 'output * resolution 1280x800\n' > "$XDG_RUNTIME_DIR/sway.conf"
+printf 'xwayland disable\noutput * resolution 1280x800\n' > "$XDG_RUNTIME_DIR/sway.conf"
 sway -c "$XDG_RUNTIME_DIR/sway.conf" >"$XDG_RUNTIME_DIR/sway.log" 2>&1 &
 trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
 for i in {1..100}; do compgen -G "$XDG_RUNTIME_DIR/wayland-*" | grep -vq '\.lock$' && break; sleep .1; done

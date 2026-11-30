@@ -23,7 +23,7 @@ jobs:
         run: npm install --legacy-peer-deps --no-audit --no-fund && npm run build && python3 linux/bundle-catalog.py
       - name: Build and exercise the installed Arch package on Wayland
         run: |
-          docker run --rm --shm-size=1g --security-opt seccomp=unconfined -v "$PWD:/work" -w /work archlinux:base-devel bash linux/tests/arch.sh
+          docker run --rm --shm-size=1g --security-opt seccomp=unconfined --security-opt apparmor=unconfined -v "$PWD:/work" -w /work archlinux:base-devel bash linux/tests/arch.sh
       - uses: actions/upload-artifact@v4
         with:
           name: lizhi-omarchy
