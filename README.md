@@ -1,8 +1,12 @@
 # LiZhi · ZhaoPuEE 维护版
 
-这是基于 [turkyden/lizhi](https://github.com/turkyden/lizhi) 的个人维护分支。上游提供了播放器与专辑浏览界面，音乐和封面沿用 [nj-lizhi/song 曲库](https://github.com/nj-lizhi/song)。本仓库的 `main` 已整合以下改动，对应已在 macOS 上验证的桌面版 **1.3.1**。
+这是基于 [turkyden/lizhi](https://github.com/turkyden/lizhi) 的个人维护分支。上游提供了播放器与专辑浏览界面，音乐和封面沿用 [nj-lizhi/song 曲库](https://github.com/nj-lizhi/song)。本仓库的 `main` 已整合以下改动，对应已在 macOS 上验证的桌面版 **1.3.2**。
 
-## 这个版本可以做什么
+[下载 macOS Apple Silicon 安装包（DMG）](https://github.com/ZhaoPuEE/lizhi/releases/download/v1.3.2/LiZhi-1.3.2-macOS-arm64.dmg) · [发行说明与 SHA-256 校验文件](https://github.com/ZhaoPuEE/lizhi/releases/tag/v1.3.2)
+
+打开 DMG，将 LiZhi 拖入「应用程序」。此包适用于 M 系列 Mac，采用本机临时签名，未经 Apple 公证。
+
+## 相对上游新增的功能
 
 - **搜索音乐**。点击左侧搜索框或按 ⌘K，输入「秋天」就能找到《秋天的老狼》的不同录音，按专辑选择后直接播放。
 - **我喜欢、歌单、每日推荐**。左侧可查看喜欢的歌曲、创建歌单，或从全曲库随机听 10 首每日推荐。点击「换一批」可重新抽取。收藏和歌单保存在当前设备。
@@ -11,7 +15,29 @@
 
 2026 年 11 月核查了曲库中的 291 条录音，175 条匹配到对应版本的同步歌词（60.1%）。《秋天的老狼》的《你好，郑州》、Imagine-2011 和《勾三搭四》三个版本均已实测。不同录音使用各自的时间轴。
 
-## 运行维护版
+## macOS 真机截图
+
+以下三图截自 Apple Silicon Mac 上运行的 LiZhi 1.3.2。
+
+### 在原窗口看歌词、拖动进度
+
+点击底栏歌名或封面即可进入。已播放部分以细线显示；鼠标移入或拖动时变为绿色并显示滑块。拖动时，时间和当前歌词一起预览，松手才跳转。左栏导航和底部播放器仍可操作。
+
+![《秋天的老狼》播放详情，专辑封面旁显示同步歌词，封面下方为播放进度](docs/screenshots/now-playing.png)
+
+### 搜一个歌名，按专辑选录音
+
+按 ⌘K 输入「秋天」，可以分别选择 Imagine-2011、《你好，郑州》和《勾三搭四》的录音。
+
+![搜索秋天，结果列出《秋天的老狼》的三个版本及各自专辑](docs/screenshots/search.png)
+
+### 每日推荐与个人音乐库
+
+每日推荐从全曲库抽取 10 首，「换一批」可以重新抽取。歌曲右侧的心形用于收藏，加号用于加入歌单。
+
+![每日推荐实机界面，显示换一批、每首歌的收藏和加入歌单按钮，以及左侧音乐库入口](docs/screenshots/daily.png)
+
+## 从源码运行
 
 ```bash
 npm install
