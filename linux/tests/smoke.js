@@ -25,7 +25,13 @@ const openSearch = await until(
   'sidebar',
 );
 if (!openSearch.innerText.includes('Ctrl+K')) throw Error('platform key');
-openSearch.click();
+const buttonRect = openSearch.getBoundingClientRect();
+window.webkit.messageHandlers.nativeTest.postMessage(
+  'click:' +
+    (buttonRect.x + buttonRect.width / 2) +
+    ':' +
+    (buttonRect.y + buttonRect.height / 2),
+);
 const field = () => document.querySelector('[role=dialog] input');
 await until(field, 'mouse opens');
 function visible() {
@@ -51,6 +57,15 @@ async function snapshot(name) {
   await until(() => window.captured === name, name + ' captured');
 }
 await snapshot('search');
+field().dispatchEvent(
+  new KeyboardEvent('keydown', {
+    key: 'Enter',
+    isComposing: true,
+    bubbles: true,
+  }),
+);
+await wait(100);
+if (!visible()) throw Error('IME committed a recording prematurely');
 results()
   .find((x) => x.textContent.includes('你好，郑州'))
   .click();

@@ -20,7 +20,19 @@ def finish(manager, result):
 
 def keyboard(manager, result):
     key = result.get_js_value().to_string()
-    if key == "Ctrl+k":
+    if key.startswith("click:"):
+        _, x, y = key.split(":")
+        rect = app.window.get_allocation()
+        assert 0 < float(x) < rect.width and 0 < float(y) < rect.height
+        tree = json.loads(subprocess.check_output(["swaymsg", "-t", "get_tree"]))
+        def window(node):
+            if node.get("app_id") and node.get("name") == "LiZhi":
+                return node
+            return next((found for child in node["nodes"] + node["floating_nodes"] if (found := window(child))), None)
+        leaf = window(tree)
+        left, top = (leaf["rect"][k] + leaf["window_rect"][k] for k in ("x", "y"))
+        subprocess.run(["swaymsg", f"seat seat0 cursor set {left+int(float(x))} {top+int(float(y))}; seat seat0 cursor press button1; seat seat0 cursor release button1"], check=True)
+    elif key == "Ctrl+k":
         subprocess.Popen(["wtype", "-M", "ctrl", "-k", "k", "-m", "ctrl"])
     elif key in ("now-playing", "search"):
         capture = subprocess.Popen(["grim", "/tmp/lizhi-session/" + key + ".png"])
