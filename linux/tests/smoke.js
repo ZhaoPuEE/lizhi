@@ -45,6 +45,12 @@ await until(visible, 'Ctrl+K opens visible input');
 setInput(field(), '秋天');
 const results = () => [...document.querySelectorAll('.music-search-track')];
 await until(() => results().length === 3, 'three recordings');
+async function snapshot(name) {
+  await wait(700);
+  window.webkit.messageHandlers.nativeTest.postMessage(name);
+  await until(() => window.captured === name, name + ' captured');
+}
+await snapshot('search');
 results()
   .find((x) => x.textContent.includes('你好，郑州'))
   .click();
@@ -65,7 +71,8 @@ await until(
   () => $('audio').currentTime >= 59 && $('.np-lines p[aria-current]'),
   'seek and synced lyrics',
 );
-window.webkit.messageHandlers.nativeTest.postMessage('Screenshot');
+await until(() => $('.np-record img')?.naturalWidth, 'album art');
+await snapshot('now-playing');
 window.webkit.messageHandlers.nativeTest.postMessage('Pause');
 await until(() => $('audio').paused, 'MPRIS pause');
 $('.lib-sidebar a').click();

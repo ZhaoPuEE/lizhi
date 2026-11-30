@@ -15,4 +15,13 @@ timeout 120 python linux/tests/smoke.py || { cat "$XDG_RUNTIME_DIR/"{sway,waybar
 
 grep LIZHI_TRAY_MENU_OK "$XDG_RUNTIME_DIR/qs.log" || { cat "$XDG_RUNTIME_DIR/qs.log"; exit 1; }
 
-cp "$XDG_RUNTIME_DIR/now-playing.png" linux/wayland-ci.png
+for view in now-playing search; do
+  cp "$XDG_RUNTIME_DIR/$view.png" "linux/wayland-$view.png"
+done
+python - <<'PYTEST'
+from PIL import Image, ImageChops, ImageStat
+a, b = [Image.open("linux/wayland-"+name+".png").convert("RGB").crop((40,90,1240,740)) for name in ("now-playing","search")]
+for img in (a,b):
+    assert min(ImageStat.Stat(img).stddev) > 10, "Blank WebKit surface"
+assert max(ImageStat.Stat(ImageChops.difference(a,b)).mean)>10, "View did not visibly change"
+PYTEST

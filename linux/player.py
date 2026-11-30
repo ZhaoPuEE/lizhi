@@ -51,6 +51,9 @@ class Player(Gtk.Application):
         security.register_uri_scheme_as_secure("tauri")
         security.register_uri_scheme_as_cors_enabled("tauri")
         self.view = WebKit2.WebView.new_with_context(context)
+        # An unaccelerated Wayland compositor may have no DRM render node.
+        if not any(Path("/dev/dri").glob("renderD*")):
+            self.view.get_settings().set_hardware_acceleration_policy(WebKit2.HardwareAccelerationPolicy.NEVER)
         manager = self.view.get_user_content_manager()
         manager.connect("script-message-received::lizhiMenuBar", self.snapshot)
         manager.register_script_message_handler("lizhiMenuBar")

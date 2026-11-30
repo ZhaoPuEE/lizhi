@@ -29,5 +29,5 @@ jobs:
           name: lizhi-omarchy
           path: |
             linux/*.pkg.tar.zst
-            linux/wayland-ci.png
+            linux/wayland-*.png
           if-no-files-found: error

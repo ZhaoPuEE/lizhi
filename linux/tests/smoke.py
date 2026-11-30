@@ -22,8 +22,14 @@ def keyboard(manager, result):
     key = result.get_js_value().to_string()
     if key == "Ctrl+k":
         subprocess.Popen(["wtype", "-M", "ctrl", "-k", "k", "-m", "ctrl"])
-    elif key == "Screenshot":
-        subprocess.run(["grim", "/tmp/lizhi-session/now-playing.png"], check=True)
+    elif key in ("now-playing", "search"):
+        capture = subprocess.Popen(["grim", "/tmp/lizhi-session/" + key + ".png"])
+        def captured():
+            if capture.poll() is None:
+                return True
+            app.view.evaluate_javascript("window.captured = " + json.dumps(key), -1, None, None, None, None, None)
+            return False
+        GLib.timeout_add(50, captured)
     elif key == "Pause":
         subprocess.Popen(["playerctl", "-p", "lizhi", "pause"])
 
