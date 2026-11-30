@@ -12,6 +12,7 @@ export default defineConfig({
   },
   routes: [
     { path: '/', component: 'index' },
+    { path: '/now-playing', component: 'now-playing' },
     { path: '/library/:section/:id', component: 'library' },
     { path: '/library/:section', component: 'library' },
     { path: '/about', component: 'about' },
