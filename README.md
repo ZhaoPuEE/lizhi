@@ -1,9 +1,35 @@
+# LiZhi · ZhaoPuEE 维护版
+
+这是基于 [turkyden/lizhi](https://github.com/turkyden/lizhi) 的个人维护分支。上游提供了播放器与专辑浏览界面，音乐和封面沿用 [nj-lizhi/song 曲库](https://github.com/nj-lizhi/song)。本仓库的 `main` 已整合以下改动，对应已在 macOS 上验证的桌面版 **1.3.1**。
+
+## 这个版本可以做什么
+
+- **搜索音乐**。点击左侧搜索框或按 ⌘K，输入「秋天」就能找到《秋天的老狼》的不同录音，按专辑选择后直接播放。
+- **我喜欢、歌单、每日推荐**。左侧可查看喜欢的歌曲、创建歌单，或从全曲库随机听 10 首每日推荐。点击「换一批」可重新抽取。收藏和歌单保存在当前设备。
+- **当前播放详情**。点击底栏歌名或封面，主内容区会显示专辑封面、进度和滚动歌词。背景取自封面，宽窗口并排展示，窄窗口缩小封面给歌词留出空间。可以直接点侧栏继续浏览，音乐保持播放。
+- **歌词与进度**。选中歌曲后，播放器在后台按录音版本预取同步歌词，匹配时核对专辑和时长。命中结果在本机缓存 30 天。缺少对应版本时显示「该版本歌词缺失」，网络错误可以重试。拖动详情页进度条时立即预览时间与歌词，松手后执行一次音频跳转。跳到尚未缓冲的位置仍需等待音源响应。[歌词来源 LRCLIB](https://lrclib.net/)
+
+2026 年 11 月核查了曲库中的 291 条录音，175 条匹配到对应版本的同步歌词（60.1%）。《秋天的老狼》的《你好，郑州》、Imagine-2011 和《勾三搭四》三个版本均已实测。不同录音使用各自的时间轴。
+
+## 运行维护版
+
+```bash
+npm install
+npm run start
+```
+
+运行 `npm run build` 可将生产构建输出到 `dist/`。本页下方的演示、客户端链接和项目介绍来自上游。上游可分别审阅 [⌘K 弹窗修复](https://github.com/turkyden/lizhi/pull/33)、[音乐搜索](https://github.com/turkyden/lizhi/pull/34)、[个人音乐库](https://github.com/turkyden/lizhi/pull/35) 和 [播放详情与歌词](https://github.com/turkyden/lizhi/pull/36)。
+
+---
+
+## 上游项目介绍（原 README）
+
 <h1 align="center">李志 · BB</h1>
 
 <p align="center">开箱即用，一个珍藏了李志音乐作品集的在线播放器</p>
 
 <div align="center">
-  <a href="https://lizhi.dengdengju.com" target="_blank">：：：✨ Live Demo ✨ ：：：</a>
+  <a href="https://lizhi.dengdengju.com" target="_blank">：：：✨ 上游 Live Demo ✨ ：：：</a>
 </div>
 
 <br/>
@@ -87,7 +113,7 @@ npm run start
 
 <table>
   <tr>
-        <td>客户端下载 ⬇️ 
+        <td>上游客户端下载 ⬇️
             <a href="https://github.com/tw93/Pake/releases/latest/download/LiZhi.dmg">Mac</a>
             <a href="https://github.com/tw93/Pake/releases/latest/download/LiZhi_x64.msi">Windows</a>
             <a href="https://github.com/tw93/Pake/releases/latest/download/LiZhi_amd64.deb">Linux</a>
