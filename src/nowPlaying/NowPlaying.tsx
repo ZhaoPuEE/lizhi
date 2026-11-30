@@ -1,5 +1,11 @@
 import type { SongInfo, SongList } from '@/types';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import type { ReactJkMusicPlayerInstance } from 'react-jinke-music-player';
 import { lookup, type Line } from './lyrics';
 import './style.css';
@@ -156,6 +162,14 @@ export default function NowPlaying({
         <div className="np-timeline">
           <input
             aria-label="播放进度"
+            aria-valuetext={clock(shown) + ' / ' + clock(duration)}
+            style={
+              {
+                '--np-progress':
+                  (duration ? Math.min(100, (shown / duration) * 100) : 0) +
+                  '%',
+              } as CSSProperties
+            }
             type="range"
             min={0}
             max={duration || 1}
