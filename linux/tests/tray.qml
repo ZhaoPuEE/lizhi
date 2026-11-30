@@ -11,7 +11,7 @@ ShellRoot {
         repeat: true
         interval: 200
         onTriggered: {
-            if (!root.item || !root.item.icon) return;
+            if (!root.item || !String(root.item.icon).split("?")[0].endsWith("-symbolic")) return;
             const rows = opener.children.values;
             const show = rows.find(row => row.text === "打开播放器");
             if (!show || !rows.some(row => row.text === "下一首")) return;

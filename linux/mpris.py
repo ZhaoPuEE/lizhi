@@ -14,7 +14,7 @@ PROPERTIES = {
 }
 METHODS = {
     ROOT: {"Raise": "", "Quit": ""},
-    PLAYER: {"Next":"", "Previous":"", "Pause":"", "PlayPause":"", "Play":"", "Seek":"x", "SetPosition":"ox"},
+    PLAYER: {"Next":"", "Previous":"", "Pause":"", "PlayPause":"", "Play":"", "Stop":"", "Seek":"x", "SetPosition":"ox"},
 }
 
 
@@ -73,6 +73,10 @@ class MediaPlayer:
         elif method in ("Play", "Pause", "PlayPause"):
             if method == "PlayPause" or (method == "Pause") == bool(state.get("playing")):
                 self.app.command("toggle")
+        elif method == "Stop":
+            if state.get("playing"):
+                self.app.command("toggle")
+            self.app.command("seek", position=0, track=state.get("track", ""))
         elif method in ("Next", "Previous"):
             self.app.command(method.lower())
         elif method in ("Seek", "SetPosition") and state.get("duration"):

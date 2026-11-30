@@ -3,7 +3,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(fn, label) {
   for (let i = 0; i < 400; i++) {
     const result = fn();
-    if (result) return result;
+    if (result) {
+      window.webkit.messageHandlers.trace.postMessage(label);
+      return result;
+    }
     await wait(40);
   }
   throw Error(
@@ -62,6 +65,7 @@ await until(
   () => $('audio').currentTime >= 59 && $('.np-lines p[aria-current]'),
   'seek and synced lyrics',
 );
+window.webkit.messageHandlers.nativeTest.postMessage('Screenshot');
 window.webkit.messageHandlers.nativeTest.postMessage('Pause');
 await until(() => $('audio').paused, 'MPRIS pause');
 $('.lib-sidebar a').click();

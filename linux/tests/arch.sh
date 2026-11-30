@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 source linux/PKGBUILD
-pacman -Syu --noconfirm --needed "${depends[@]}" sway waybar playerctl dbus noto-fonts-cjk mesa wtype quickshell pulseaudio
+pacman -Syu --noconfirm --needed "${depends[@]}" sway waybar playerctl dbus noto-fonts-cjk mesa wtype grim quickshell pulseaudio
 # The headless backend needs no elevated scheduling capabilities.
 if getcap /usr/bin/sway | grep -q cap_; then setcap -r /usr/bin/sway; fi
 useradd -m runner

@@ -22,13 +22,15 @@ def keyboard(manager, result):
     key = result.get_js_value().to_string()
     if key == "Ctrl+k":
         subprocess.Popen(["wtype", "-M", "ctrl", "-k", "k", "-m", "ctrl"])
+    elif key == "Screenshot":
+        subprocess.run(["grim", "/tmp/lizhi-session/now-playing.png"], check=True)
     elif key == "Pause":
         subprocess.Popen(["playerctl", "-p", "lizhi", "pause"])
 
 def start(*_):
     view = app.view
     mgr = view.get_user_content_manager()
-    for name, callback in [("finish",finish),("nativeTest",keyboard)]:
+    for name, callback in [("finish",finish),("nativeTest",keyboard),("trace",lambda _, r: print(r.get_js_value().to_string(),flush=True))]:
         mgr.register_script_message_handler(name)
         mgr.connect("script-message-received::" + name, callback)
     def loaded(view, event):

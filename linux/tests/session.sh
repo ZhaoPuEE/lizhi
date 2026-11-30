@@ -14,3 +14,5 @@ qs -p "$PWD/linux/tests/tray.qml" >"$XDG_RUNTIME_DIR/qs.log" 2>&1 &
 timeout 120 python linux/tests/smoke.py || { cat "$XDG_RUNTIME_DIR/"{sway,waybar}.log; exit 1; }
 
 grep LIZHI_TRAY_MENU_OK "$XDG_RUNTIME_DIR/qs.log" || { cat "$XDG_RUNTIME_DIR/qs.log"; exit 1; }
+
+cp "$XDG_RUNTIME_DIR/now-playing.png" linux/wayland-ci.png

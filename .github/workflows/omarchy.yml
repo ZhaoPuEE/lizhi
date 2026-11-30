@@ -27,5 +27,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: lizhi-omarchy
-          path: linux/*.pkg.tar.zst
+          path: |
+            linux/*.pkg.tar.zst
+            linux/wayland-ci.png
           if-no-files-found: error
