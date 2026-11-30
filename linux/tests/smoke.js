@@ -25,6 +25,7 @@ const openSearch = await until(
   'sidebar',
 );
 if (!openSearch.innerText.includes('Ctrl+K')) throw Error('platform key');
+await wait(900);
 const buttonRect = openSearch.getBoundingClientRect();
 window.webkit.messageHandlers.nativeTest.postMessage(
   'click:' +
@@ -43,7 +44,7 @@ function visible() {
     document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el
   );
 }
-await until(visible, 'click produced an invisible palette');
+await until(visible, 'search input is visible and hit-testable');
 window.webkit.messageHandlers.nativeTest.postMessage('Ctrl+k');
 await until(() => !field(), 'Ctrl+K closes');
 window.webkit.messageHandlers.nativeTest.postMessage('Ctrl+k');

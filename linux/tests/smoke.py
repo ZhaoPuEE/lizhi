@@ -31,9 +31,11 @@ def keyboard(manager, result):
             return next((found for child in node["nodes"] + node["floating_nodes"] if (found := window(child))), None)
         leaf = window(tree)
         left, top = (leaf["rect"][k] + leaf["window_rect"][k] for k in ("x", "y"))
-        subprocess.run(["swaymsg", f"seat seat0 cursor set {left+int(float(x))} {top+int(float(y))}; seat seat0 cursor press button1; seat seat0 cursor release button1"], check=True)
+        offset_x, offset_y = app.view.translate_coordinates(app.window, 0, 0)
+        print("click", leaf["rect"], leaf["window_rect"], (x,y), (offset_x,offset_y), flush=True)
+        subprocess.run(["xdotool","mousemove",str(round(left+offset_x+float(x))),str(round(top+offset_y+float(y))),"click","1"],check=True)
     elif key == "Ctrl+k":
-        subprocess.Popen(["wtype", "-M", "ctrl", "-k", "k", "-m", "ctrl"])
+        subprocess.Popen(["xdotool", "key", "ctrl+k"])
     elif key in ("now-playing", "search"):
         capture = subprocess.Popen(["grim", "/tmp/lizhi-session/" + key + ".png"])
         def captured():

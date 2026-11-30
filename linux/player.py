@@ -1,9 +1,14 @@
 #!/usr/bin/python
 import json
 import mimetypes
+import os
 from pathlib import Path
 import sys
 from urllib.parse import unquote, urlsplit
+
+# WebKitGTK can present an empty DMA-BUF surface on a software-only compositor.
+if not any(Path("/dev/dri").glob("renderD*")):
+    os.environ.setdefault("WEBKIT_DISABLE_DMABUF_RENDERER", "1")
 
 import gi
 gi.require_version("Gtk", "3.0")
@@ -81,6 +86,7 @@ class Player(Gtk.Application):
         self.media = MediaPlayer(self)
         self.view.load_uri("tauri://localhost/index.html?from=pake")
         self.window.show_all()
+        self.view.grab_focus()
 
     def close_window(self, window, _event):
         # Only keep playing in the background if the shell has a tray host.

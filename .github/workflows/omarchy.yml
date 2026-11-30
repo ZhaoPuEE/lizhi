@@ -24,6 +24,11 @@ jobs:
       - name: Build and exercise the installed Arch package on Wayland
         run: |
           docker run --rm --shm-size=1g --security-opt seccomp=unconfined --security-opt apparmor=unconfined -v "$PWD:/work" -w /work archlinux:base-devel bash linux/tests/arch.sh
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayland-diagnostics
+          path: linux/wayland-*.png
       - uses: actions/upload-artifact@v4
         with:
           name: lizhi-omarchy

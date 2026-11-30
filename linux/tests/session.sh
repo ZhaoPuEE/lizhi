@@ -1,6 +1,9 @@
 #!/bin/bash
 set -eu
 printf 'xwayland disable\noutput * resolution 1280x800\n' > "$XDG_RUNTIME_DIR/sway.conf"
+export DISPLAY=:99 WLR_BACKENDS=x11
+Xvfb :99 -screen 0 1280x800x24 -ac &
+for i in {1..50}; do xdpyinfo >/dev/null 2>&1 && break; sleep .1; done
 sway -c "$XDG_RUNTIME_DIR/sway.conf" >"$XDG_RUNTIME_DIR/sway.log" 2>&1 &
 trap 'kill $(jobs -p) 2>/dev/null || true' EXIT
 for i in {1..100}; do compgen -G "$XDG_RUNTIME_DIR/wayland-*" | grep -vq '\.lock$' && break; sleep .1; done
@@ -12,7 +15,7 @@ pulseaudio --start --exit-idle-time=-1
 pactl load-module module-null-sink sink_name=ci >/dev/null
 export QT_QUICK_BACKEND=software
 qs -p "$PWD/linux/tests/tray.qml" >"$XDG_RUNTIME_DIR/qs.log" 2>&1 &
-timeout 120 python linux/tests/smoke.py || { cat "$XDG_RUNTIME_DIR/"{sway,waybar}.log; exit 1; }
+timeout 120 python linux/tests/smoke.py || { grim "$XDG_RUNTIME_DIR/debug.png" && cp "$XDG_RUNTIME_DIR/debug.png" linux/wayland-debug.png; cat "$XDG_RUNTIME_DIR/"{sway,waybar}.log; exit 1; }
 
 grep LIZHI_TRAY_MENU_OK "$XDG_RUNTIME_DIR/qs.log" || { cat "$XDG_RUNTIME_DIR/qs.log"; exit 1; }
 
