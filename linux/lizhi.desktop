@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LiZhi
+Name[zh_CN]=李志
+Exec=lizhi
+Icon=io.github.ZhaoPuEE.LiZhi
+StartupWMClass=io.github.ZhaoPuEE.LiZhi
+Categories=AudioVideo;Audio;Player;
+Terminal=false

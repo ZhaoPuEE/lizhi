@@ -1,0 +1,19 @@
+pkgname=lizhi-player
+pkgver=1.3.2
+pkgrel=1
+pkgdesc='LiZhi music player with a Wayland tray and MPRIS controls'
+arch=('any')
+url='https://github.com/ZhaoPuEE/lizhi'
+license=('MIT')
+depends=('python-gobject' 'gtk3' 'webkit2gtk-4.1' 'libayatana-appindicator' 'gst-plugins-good' 'gst-libav' 'gst-plugin-pipewire' 'gst-plugins-base' 'hicolor-icon-theme')
+options=('!strip')
+package() {
+  local share="$pkgdir/usr/share"
+  install -Dm755 "$startdir/player.py" "$pkgdir/usr/bin/lizhi"
+  install -Dm644 "$startdir/mpris.py" "$share/lizhi/mpris.py"
+  mkdir -p "$share/lizhi/web"
+  cp -a "$startdir/../dist/." "$share/lizhi/web/"
+  install -Dm644 "$startdir/lizhi.desktop" "$share/applications/io.github.ZhaoPuEE.LiZhi.desktop"
+  install -Dm644 "$startdir/lizhi-symbolic.svg" "$share/icons/hicolor/scalable/status/lizhi-symbolic.svg"
+  install -Dm644 "$startdir/../public/lizhi.png" "$share/pixmaps/io.github.ZhaoPuEE.LiZhi.png"
+}

@@ -2,6 +2,7 @@ import GithubLink from '@/components/githubLink';
 import MusicSearch from '@/components/musicSearch';
 import SidebarItem from '@/components/sidebarItem';
 import PlayerContext from '@/contexts/playerContext';
+import { useMenuBarPlayer } from '@/desktop/useMenuBarPlayer';
 import { LibraryProvider, SongActions } from '@/library/Library';
 import { lookup } from '@/nowPlaying/lyrics';
 import type { SongList } from '@/types';
@@ -56,6 +57,7 @@ export default function Layout() {
     volume: 1,
   }));
   const liveQueue = useRef(songList);
+  const [queueSize, setQueueSize] = useState(songList.length);
   const [currentSong, setCurrentSong] = useState<SongList[number] | undefined>(
     songList[0],
   );
@@ -63,6 +65,8 @@ export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [audio, setAudio] = useState<ReactJkMusicPlayerInstance | null>(null);
+  useMenuBarPlayer(audio, currentSong, queueSize);
+
   function openDetail() {
     if (location.pathname !== '/now-playing') navigate('/now-playing');
   }
@@ -100,6 +104,7 @@ export default function Layout() {
       return;
     }
     liveQueue.current = tracks;
+    setQueueSize(tracks.length);
     setCurrentSong(song);
     setQueue((previous) => ({
       audio: toAudioList(tracks),
@@ -169,7 +174,9 @@ export default function Layout() {
                 </svg>
                 搜索音乐
                 <span className="ml-auto pl-3 flex-none text-xs font-semibold">
-                  ⌘K
+                  {navigator.platform.toLowerCase().includes('mac')
+                    ? '⌘K'
+                    : 'Ctrl+K'}
                 </span>
               </div>
             </button>
@@ -224,6 +231,7 @@ export default function Layout() {
           autoPlay={queue.revision > 0}
           onAudioListsChange={(_, items) => {
             liveQueue.current = items.map((item) => item.song);
+            setQueueSize(items.length);
             if (!items.length) setCurrentSong(undefined);
           }}
           onPlayIndexChange={(index) =>

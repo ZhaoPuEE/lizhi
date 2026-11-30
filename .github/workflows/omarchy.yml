@@ -1,0 +1,25 @@
+name: Omarchy package
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/omarchy]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund && npm run build && python3 linux/bundle-catalog.py
+      - name: Build and exercise the installed Arch package on Wayland
+        run: |
+          docker run --rm --security-opt seccomp=unconfined -v "$PWD:/work" -w /work archlinux:base-devel bash linux/tests/arch.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lizhi-omarchy
+          path: linux/*.pkg.tar.zst
+          if-no-files-found: error
